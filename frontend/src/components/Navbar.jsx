@@ -58,10 +58,12 @@ export default function Navbar() {
   const { isLoggedIn, isAdmin, user, logout } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
 
   function handleLogout() {
     logout()
     setMenuOpen(false)
+    setProfileOpen(false)
     navigate('/')
   }
 
@@ -122,6 +124,53 @@ export default function Navbar() {
                 >
                   My bookings
                 </Link>
+
+                <div className='navbar__profile-wrap'>
+                  <button
+                  type='button'
+                    className = "navbar__profile-btn"
+                    onClick = {() => setProfileOpen(o => !o)}
+                  >
+                    <span className='navbar__avatar'>
+                      {user?.name?.[0]?.toUpperCase() || 'U'}
+                    </span>
+                    <span className='hide-mobile'>
+                      {user?.name?.split(' ')[0]}
+                    </span>
+                  </button>
+                  {profileOpen && (
+                    <div className='navbar__dropdown'>
+                      <div className='navbar__dropdown-header'>
+                        <div>
+                          {user?.name}
+                        </div>
+                        <div>
+                          {user?.email}  
+                        </div>
+                      </div>
+                        <Link
+                          to="/profile"
+                          className="navbar__dropdown-item"
+                          onClick={() => { setProfileOpen(false); setMenuOpen(false) }}
+                        >
+                          Profile
+                        </Link>
+                        <Link
+                          to="/my-bookings"
+                          className="navbar__dropdown-item"
+                          onClick={() => { setProfileOpen(false); setMenuOpen(false) }}
+                        >
+                          My bookings
+                        </Link>
+                        <button
+                          className="navbar__dropdown-item"
+                          onClick={handleLogout}
+                        >
+                          Sign out
+                        </button>
+                      </div>
+                  )}
+                </div>
 
                 <button
                   className="navbar__auth-btn navbar__auth-btn--logout"
